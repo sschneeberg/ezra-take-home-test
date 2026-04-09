@@ -4,7 +4,7 @@ import { API_ENDPOINT } from "../../constants";
 export const useCreateList = () => {
   return useMutation({
     mutationKey: ['list'],
-    mutationFn: async (title: string) => {
+    mutationFn: async (title: string): Promise<List> => {
       const response = await fetch(`${API_ENDPOINT}/lists`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -15,7 +15,8 @@ export const useCreateList = () => {
         throw new Error('Error creating list');
       }
 
-      return response.json();
+      const { data: list } = await response.json();
+      return list;
     },
   });
 };

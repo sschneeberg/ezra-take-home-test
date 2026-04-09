@@ -4,14 +4,15 @@ import { API_ENDPOINT } from "../../constants";
 export const useGetTasks = (listId: number) => {
   return useQuery({
     queryKey: ['lists', listId, 'tasks'],
-    queryFn: async () => {
+    queryFn: async (): Promise<Task[]> => {
       const response = await fetch(`${API_ENDPOINT}/lists/${listId}/tasks`);
 
       if (!response.ok) {
         throw new Error('Error fetching tasks');
       }
 
-      return response.json();
+      const { data: tasks } = await response.json();
+      return tasks;
     }, 
   })
 };

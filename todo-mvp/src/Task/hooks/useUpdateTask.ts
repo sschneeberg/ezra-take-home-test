@@ -1,11 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { API_ENDPOINT } from "../../constants";
 
-export const useUpdateTask = (taskId: number) => {
+export const useUpdateTask = (listId: number, taskId: number) => {
   return useMutation({
-    mutationKey: ['task', taskId],
-    mutationFn: async (isCompleted: boolean) => {
-      const response = await fetch(`${API_ENDPOINT}/tasks/${taskId}`, {
+    mutationKey: ['list', listId, 'task', taskId],
+    mutationFn: async (isCompleted: boolean): Promise<Task> => {
+      const response = await fetch(`${API_ENDPOINT}/lists/${listId}/tasks/${taskId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ isCompleted }),
@@ -15,7 +15,8 @@ export const useUpdateTask = (taskId: number) => {
         throw new Error('Error updating task');
       }
 
-      return response.json();
+      const { data: updatedTask } = await response.json();
+      return updatedTask;
     },
   });
 };
