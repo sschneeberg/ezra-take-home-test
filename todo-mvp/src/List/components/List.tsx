@@ -1,5 +1,6 @@
 import { Box, Typography, Checkbox } from '@mui/material';
-
+import { iconStyle, listContainerStyle, tasksContainerStyle, taskStyle } from '../../styles';
+import { AddTaskButton } from '../../Task/components/AddTaskButton';
 
 type ListProps = {
   title: string;
@@ -8,16 +9,21 @@ type ListProps = {
 
 export const List = ({ title, id }: ListProps) => {
 
-  // todo add redux 
-  const tasks: Task[] = [{ name: 'Item one', isCompleted: false }, { name: 'Item two', isCompleted: true }]
+  // todo use query
+  const tasks: Task[] = [{ id: 1, name: 'Item one', isCompleted: false }, { id: 2, name: 'Item two', isCompleted: true }]
 
-  return <Box>
-    <Typography variant="h3">{title}</Typography>
-    {tasks.map(task => (
-      <>
-        <Checkbox checked={task.isCompleted} />
-        <Typography>{task.name}</Typography>
-      </>
-    ))}
-  </Box>
-}
+  return (
+    <Box sx={listContainerStyle}>
+      <Typography variant="h4" sx={{ mb: 1 }}>{title}</Typography>
+      <Box sx={tasksContainerStyle}>
+        {tasks.map(task => (
+          <Box key={task.id} sx={taskStyle}>
+            <Checkbox checked={task.isCompleted} sx={{ '.MuiSvgIcon-root': iconStyle }}/>
+            <Typography>{task.name}</Typography>
+          </Box>
+        ))}
+        <AddTaskButton listId={id} />
+      </Box>
+    </Box>
+    )
+};
