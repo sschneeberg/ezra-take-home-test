@@ -1,13 +1,14 @@
+using Microsoft.EntityFrameworkCore;
 using todo_api;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<DatabaseContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddControllers();
+
 var app = builder.Build();
 
-app.MapGet("/lists", TodoService.getAllTodoLists);
-app.MapPost("/lists", TodoService.createTodoList);
-
-app.MapGet("/lists/{listId}/tasks", TodoService.getAllTodosForList);
-app.MapPost("/lists/{listId}/tasks", TodoService.createTodoForList);
-app.MapPut("/lists/{listId}/tasks/{taskId}", TodoService.updateTodoForList);
+app.MapControllers();
 
 app.Run("http://localhost:8000");
